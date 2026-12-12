@@ -1,0 +1,1 @@
+(()=>{var o={298(){console.log("one.js")},272(){console.log("two.js")}};const s={};function t(e){const n=s[e];if(void 0!==n)return n.exports;const r=s[e]={exports:{}};return o[e](r,r.exports,t),r.exports}(()=>{"use strict";t(298),t(272)})()})();
