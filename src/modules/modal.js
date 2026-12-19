@@ -1,33 +1,30 @@
+import animate from './helpers'
+
 const modal = () => {
+    const modalBtn = document.querySelector('.popup-btn')
     const modal = document.querySelector('.popup')
-    const buttons = document.querySelectorAll('.popup-btn')
+    const closeBtn = modal.querySelector('.popup-close')
 
-    buttons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            modal.style.display = 'block'
-            modal.style.opacity = 0
+    modalBtn.addEventListener('click', () => {
+        modal.style.display = 'block'
+        modal.style.opacity = 0
 
-            let opacity = 0
+        animate({
+            duration: 500,
 
-            const animation = () => {
-                opacity += 0.05
+            timing(timeFraction) {
+                return timeFraction
+            },
 
-                modal.style.opacity = opacity
-                modal.style.transform = `translateY(${20 - opacity * 20}px)`
-
-                if (opacity < 1) {
-                    requestAnimationFrame(animation)
-                }
+            draw(progress) {
+                modal.style.opacity = progress
+                modal.style.transform = `translateY(${20 - progress * 20}px)`
             }
-
-            requestAnimationFrame(animation)
         })
     })
 
-    modal.addEventListener('click', (e) => {
-        if (!e.target.closest('.popup-content') || e.target.classlist.contains('.popup-close')) {
-            modal.style.display = 'none'
-        }
+    closeBtn.addEventListener('click', () => {
+        modal.style.display = 'none'
     })
 }
 
